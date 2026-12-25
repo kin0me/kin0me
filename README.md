@@ -26,7 +26,7 @@ I love open source. I run it, I learn from it, and I share what I build.
 <p align="center">
 <picture>
   <source media="(max-width: 600px)" srcset="assets/rack-small.svg">
-  <img src="assets/rack.svg" width="720" alt="Networks: OPNsense, Palo Alto, Cisco, Check Point, Cloudflare. Servers: ESXi, Linux, Kubernetes, Docker. Cloud: AWS, Azure, Vercel, Railway. Databases: MySQL, PostgreSQL. CI/CD: Azure DevOps, Jenkins, GitHub Actions, Ansible, Terraform. Security: Wazuh, Elastic, Rapid7, Kali Linux, ESET. AI and automation: Claude Code, Codex, OpenCode, n8n, Ollama, Hermes. A leaf marks the open source tools.">
+  <img src="assets/rack.svg" width="720" alt="Networks: Juniper, Aruba, Ubiquiti, TP-Link, Netgear. Networks and security: OPNsense, Fortinet, Palo Alto, Check Point, Cisco, Wireshark. Security: Wazuh, CrowdStrike, Elastic, Splunk, Microsoft Sentinel, Rapid7, ESET, Kali Linux. Servers: ESXi, Proxmox, Windows Server, Linux, Ubuntu, SUSE, Kubernetes, Docker. Cloud: AWS, Azure, Google Cloud, Cloudflare, Vercel, Infomaniak, Railway. Databases: MySQL, MariaDB, PostgreSQL, SQLite, Redis. CI/CD: Azure DevOps, GitHub Actions, GitLab, Jenkins, Ansible, Terraform. AI, automation: Claude Code, Codex, OpenCode, n8n, Ollama, Hermes. A leaf marks the open source tools.">
 </picture>
 </p>
 

@@ -13,7 +13,7 @@ python3 src/contributions.py          # refresh the contribution calendar
 | Quotes | `data/quotes.json` |
 | Languages and levels | `data/languages.json` (`stage` goes from 1, a sprout, to 5) |
 | Skills | `LAYERS` in `stack.py` |
-| Technologies | `UNITS` in `rack.py`, logos in `brands.json` |
+| Technologies | `FUSED` (networks and security) and `UNITS` in `rack.py`, logos in `brands.json` |
 | Hobbies | `hobbies.py` |
 | Colours | `NIGHT` and `DAY` in `kit.py` |
 
