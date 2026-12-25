@@ -1,4 +1,4 @@
-"""24x24 icons. Line icons are drawn here, brand marks come from Simple Icons (CC0)."""
+"""24x24 icons. Line icons are drawn here, brand marks are single-colour outlines of equal optical weight."""
 import json
 
 from kit import ROOT
@@ -11,7 +11,7 @@ LINES = {
     "servers": "M4 4h16v6.500H4zM4 13.500h16V20H4zM7.500 7.200h.01M7.500 16.700h.01M11 7.200h6M11 16.700h6",
     "virtual": "M4 9h11v11H4zM8.500 9V4.500H20V16h-5",
     "cloud": "M7 19a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 18 9.500a4.800 4.800 0 0 1-.8 9.500Z",
-    "mysql": "M4.500 6c0-1.700 3.400-3 7.500-3s7.500 1.300 7.500 3s-3.400 3-7.500 3s-7.500-1.300-7.500-3v12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3",
+    "database": "M4.500 6c0-1.700 3.400-3 7.500-3s7.500 1.300 7.500 3s-3.400 3-7.500 3s-7.500-1.300-7.500-3v12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3",
     "cicd": "M12 12C10 8.500 8.500 7.500 6.800 7.500a4.500 4.500 0 0 0 0 9C8.500 16.500 10 15.500 12 12s3.500-4.500 5.200-4.500a4.500 4.500 0 0 1 0 9C15.500 16.500 14 15.500 12 12",
     "security": "M12 3l8 3v5.500c0 5-3.400 8-8 9.500c-4.600-1.500-8-4.500-8-9.500V6zM8.500 11.800l2.500 2.500 4.500-4.800",
     "agent": "M5 8h14v10.500H5zM12 8V4.500M12 4h.01M9.500 12v2M14.500 12v2M2.500 12v3M21.500 12v3",
@@ -26,6 +26,8 @@ def icon(name, x, y, size, cls="ink", weight=1.8):
     k = size / 24
     t = f'transform="translate({x - size / 2:.1f} {y - size / 2:.1f}) scale({k:.3f})"'
     if name in BRANDS:
-        return f'<path class="{cls}" {t} d="{BRANDS[name]}"/>'
+        d, rule = BRANDS[name]  # centred outline, about 310 units tall
+        fill = f'class="{cls}" ' if cls else ""
+        return f'<path {fill}transform="translate({x:.1f} {y:.1f}) scale({size / 310:.4f})" fill-rule="{rule}" d="{d}"/>'
     return (f'<path class="s-{cls}" {t} stroke-width="{weight}" stroke-linecap="round" stroke-linejoin="round" '
             f'd="{LINES[name]}"/>')

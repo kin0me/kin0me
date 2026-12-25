@@ -9,7 +9,7 @@ SWEEP = 14.0
 
 def hero(compact):
     W, H = (420, 600) if compact else (840, 460)
-    s = Svg(W, H, "Kinomé. I build and defend systems. AI takes the night shift.",
+    s = Svg(W, H, "Kinomé. I build and defend systems. AI helps me, and never takes a break.",
             "Servers rise in a field at night. A sansho bud opens into an eye. Its beam sweeps a field at night and drops hostile packets while normal traffic passes.")
     ex, ey = (212, 168) if compact else (640, 196)
     ground = H - 62
@@ -154,13 +154,13 @@ def hero(compact):
     if compact:
         s.add(s.text(W / 2, 352, "Kinomé", 84, "d", "ink", "middle"),
               s.text(W / 2, 400, "I build and defend systems.", 25, "h", "ink", "middle"),
-              s.text(W / 2, 433, "AI takes the night shift.", 25, "h", "go", "middle"),
-              s.text(W / 2, 470, "networks, servers, cloud, security", 16, "m", "mute", "middle"))
+              s.text(W / 2, 430, "AI helps me, and never takes a break.", 20, "h", "go", "middle"),
+              s.text(W / 2, 462, "open source at heart", 16, "m", "mute", "middle"))
     else:
         s.add(s.text(42, 168, "Kinomé", 96, "d"),
               s.text(46, 226, "I build and defend systems.", 28, "h"),
-              s.text(46, 262, "AI takes the night shift.", 28, "h", "go"),
-              s.text(46, 300, "networks, servers, cloud, security", 18, "m", "mute"))
+              s.text(46, 262, "AI helps me, and never takes a break.", 25, "h", "go"),
+              s.text(46, 300, "open source at heart", 18, "m", "mute"))
         s.add('<g transform="translate(786 26)"><rect class="s-go" width="32" height="98" rx="4" stroke-width="2"/>'
               + "".join(s.text(16, 29 + i * 29, c, 23, "d", "go", "middle") for i, c in enumerate("木の芽")) + "</g>")
 

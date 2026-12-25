@@ -1,4 +1,4 @@
-"""Off duty: four small scenes that share one tempo, set by the drum."""
+"""Off duty: four small scenes that share one tempo, set by the xylophone."""
 import random
 
 from icons import icon
@@ -22,32 +22,49 @@ def lifter(s):
             f'<g class="bar"><path class="s-mute" stroke-width="5" stroke-linecap="round" d="M-74 -134H74"/>{plates}</g>')
 
 
-def drum(s):
+def xylophone(s):
     rnd = random.Random(3)
-    for side in (0, 1):
-        up = -34 if side == 0 else 34
-        shift = side * BEAT
-        s.css.append(f"@keyframes st{side}{{0%,to{{transform:none}}45%{{transform:rotate({up}deg)}}80%{{transform:rotate({up * .8:.0f}deg)}}}}"
-                     f".st{side}{{animation:st{side} {2 * BEAT}s ease-in {n(shift)}s infinite}}"
-                     f"@keyframes hit{{0%{{transform:scale(.3);opacity:1}}70%,to{{transform:scale(1.5);opacity:0}}}}"
-                     f".hit{side}{{animation:hit {2 * BEAT}s ease-out {n(shift)}s infinite}}")
+    tune = [0, 4, 2, 5, 3, 7, 4, 6]  # one bar of the instrument per beat, left and right hand in turn
+    T = len(tune) * BEAT
+    y0 = -58
+    bars = [(-70 + i * 20, 70 - i * 4.5) for i in range(8)]
+    out = ['<path class="s-mute" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M-58 -40L-36 0M-36 -40L-58 0M58 -44L36 0M36 -44L58 0"/>'
+           f'<path class="s-line" stroke-width="6" stroke-linecap="round" d="M-82 {y0 - 20}L82 {y0 - 10}M-82 {y0 + 20}L82 {y0 + 10}"/>']
+    for i, (x, h) in enumerate(bars):
+        out.append(f'<rect class="{("shu", "gold", "leaf", "stem")[i % 4]}" x="{x - 7.5}" y="{n(y0 - h / 2)}" width="15" height="{n(h)}" rx="4"/>')
+    s.css.append(f"@keyframes lit2{{0%{{opacity:.9}}12%,to{{opacity:0}}}}.lit2{{opacity:0;animation:lit2 {n(T)}s linear infinite backwards}}"
+                 f"@keyframes note{{0%{{opacity:0;transform:none}}3%{{opacity:1}}30%,to{{opacity:0;transform:translate(8px,-62px)}}}}"
+                 f".note{{opacity:0;animation:note {n(T)}s ease-out infinite backwards}}"
+                 "@keyframes fall{0%{transform:none;opacity:0}8%,85%{opacity:1}to{transform:translate(12px,164px) rotate(540deg);opacity:0}}")
+    for k, i in enumerate(tune):
+        x, h = bars[i]
+        wait = f'style="animation-delay:{n(k * BEAT - T)}s"'
+        out.append(f'<rect class="ink lit2 motion" {wait} x="{x - 7.5}" y="{n(y0 - h / 2)}" width="15" height="{n(h)}" rx="4"/>'
+                   f'<g transform="translate({x} {n(y0 - h / 2 - 12)})" class="motion"><g class="note" {wait}><ellipse class="ink" rx="4.500" ry="3.500"/>'
+                   '<path class="s-ink" stroke-width="2" d="M4 0V-15L10 -11"/></g></g>')
+    for hand in (0, 1):
+        beats = [(k, bars[tune[k]][0]) for k in range(hand, len(tune), 2)]
+        stops = []
+        for j, (k, x) in enumerate(beats):
+            nx = beats[(j + 1) % len(beats)][1]
+            stops += [(k * BEAT, f"transform:translate({x}px,0);animation-timing-function:ease-out"),
+                      ((k + 1.1) * BEAT, f"transform:translate({n((x + nx) / 2)}px,-30px);animation-timing-function:ease-in")]
+        if hand:  # the right hand is in the air when the loop starts over
+            wrap = f"transform:translate({n((beats[-1][1] + beats[0][1]) / 2)}px,-30px);animation-timing-function:ease-in"
+            stops = [(0, wrap)] + [st for st in stops if st[0] < T] + [(T, wrap)]
+        else:
+            stops.append((T, stops[0][1]))
+        s.frames(f"mal{hand}", stops, T)
+        lean = 30 if hand else -30
+        out.append(f'<g transform="translate(0 {y0 - 4})"><g class="mal{hand}" style="transform:translate({bars[5 if hand else 2][0]}px,-24px)">'
+                   f'<path class="s-ink" stroke-width="4" stroke-linecap="round" d="M0 0L{lean} -56"/><circle class="shu" r="7"/>'
+                   '<circle class="s-bg" r="7" stroke-width="1.500"/></g></g>')
     paper = ""
-    for i in range(16):
+    for i in range(12):
         x, d = rnd.uniform(-88, 88), rnd.uniform(3.2, 5.6)
         s.css.append(f".p{i}{{animation:fall {n(d)}s linear -{n(rnd.uniform(0, 5))}s infinite}}")
-        paper += (f'<g transform="translate({n(x)} -168)"><rect class="{("shu", "gold", "leaf", "ink")[i % 4]} p{i}" width="6" height="6" rx="1"/></g>')
-    s.css.append("@keyframes fall{0%{transform:none;opacity:0}8%,85%{opacity:1}to{transform:translate(12px,164px) rotate(540deg);opacity:0}}")
-    lace = "M-46 -70" + "".join(f"L{-46 + (i + 1) * 92 / 8:.1f} {-32 if i % 2 == 0 else -70}" for i in range(8))
-    return (f'<g class="motion">{paper}</g>'
-            '<path class="s-mute" stroke-width="4" stroke-linecap="round" d="M-26 -26L-36 0M26 -26L36 0M0 -20V0"/>'
-            '<path class="shu" d="M-48 -78V-30A48 12 0 0 0 48 -30V-78Z"/>'
-            f'<path class="s-ink" stroke-width="2.500" stroke-linejoin="round" d="{lace}"/>'
-            '<path class="s-gold" stroke-width="6" d="M-48 -32A48 12 0 0 0 48 -32M-48 -76A48 12 0 0 0 48 -76"/>'
-            '<ellipse cy="-78" rx="48" ry="12" fill="#f8f4e1"/><ellipse class="s-gold" cy="-78" rx="48" ry="12" stroke-width="3"/>'
-            + "".join(f'<g transform="translate({x} -78)" class="motion"><ellipse class="s-stem hit{i}" rx="20" ry="6" stroke-width="2.500"/></g>'
-                      f'<g transform="translate({sx * 66} -118)"><g class="st{i}"><path class="s-ink" stroke-width="5" stroke-linecap="round" d="M0 0L{-sx * 52} 36"/>'
-                      f'<circle class="ink" cx="{-sx * 53}" cy="36.500" r="4.500"/><circle class="leaf" r="8"/></g></g>'
-                      for i, (x, sx) in enumerate(((-13, -1), (13, 1)))))
+        paper += f'<g transform="translate({n(x)} -168)"><rect class="{("shu", "gold", "leaf", "ink")[i % 4]} p{i}" width="6" height="6" rx="1"/></g>'
+    return f'<g class="motion">{paper}</g>' + "".join(out)
 
 
 def trail(s):
@@ -87,13 +104,13 @@ def camera(s):
             f'<rect class="up" x="-18" y="-23" width="36" height="36"/><g transform="translate(-9 9) rotate(-52)">{s.leaf(7, 34)}</g></g></g>')
 
 
-SCENES = [(lifter, "Sport", "fitness"), (drum, "Music", "percussion"), (trail, "Nature", "hiking"), (camera, "Photography", "amateur")]
+SCENES = [(lifter, "Sport", "fitness"), (xylophone, "Music", "percussion"), (trail, "Nature", "hiking"), (camera, "Photography", "amateur")]
 
 
 def hobbies(compact):
     W, H = (420, 540) if compact else (840, 284)
     s = Svg(W, H, "Off duty: fitness, percussion, hiking, photography",
-            "Four small scenes on one tempo: a lifter presses a barbell, two sticks play a drum under carnival confetti, "
+            "Four small scenes on one tempo: a lifter presses a barbell, two mallets play a xylophone under carnival confetti, "
             "a hiker climbs past a yellow signpost, a camera takes a picture of a leaf.")
     cols = 2 if compact else 4
     cw = W / cols

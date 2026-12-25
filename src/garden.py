@@ -12,28 +12,28 @@ SWAY = ("@keyframes sway{0%,to{transform:rotate(-2deg)}50%{transform:rotate(2.5d
 
 
 def name(compact):
-    W, H = (420, 290) if compact else (840, 330)
+    W, H = (420, 212) if compact else (840, 216)
     s = Svg(W, H, "木の芽, kinome: tree, of, bud",
             "The three characters of kinome: tree, of, bud. The last one alternates with the character for eye, which is also read me.")
     T = 9.0
-    xs, y, size = ((78, 210, 342), 164, 124) if compact else ((172, 420, 668), 208, 172)
+    xs, y, size = ((78, 210, 342), 118, 104) if compact else ((190, 420, 650), 124, 112)
     s.frames("bud", [(0, "opacity:1;transform:none"), (4, "opacity:1;transform:none"), (4.5, "opacity:0;transform:scale(1.1,.05)"),
                      (8.3, "opacity:0;transform:scale(1.1,.05)"), (8.8, "opacity:1;transform:none"), (T, "opacity:1;transform:none")], T, "ease-in-out")
     s.frames("eye", [(0, "opacity:0;transform:scale(1.1,.05)"), (4.4, "opacity:0;transform:scale(1.1,.05)"), (4.9, "opacity:1;transform:none"),
                      (7.9, "opacity:1;transform:none"), (8.4, "opacity:0;transform:scale(1.1,.05)"), (T, "opacity:0;transform:scale(1.1,.05)")], T, "ease-in-out")
     s.css.append(".eye{opacity:0}" + SWAY)
-    a, b = (22, 17) if compact else (28, 20)
+    a, b = (20, 16) if compact else (24, 17)
     for x, c, read, mean in zip(xs, "木の", ("ki", "no"), ("tree", "of")):
-        s.add(s.text(x, y, c, size, "b", "ink", "middle"), s.text(x, y + 62, mean, a, "d", "ink", "middle"),
-              s.text(x, y + 62 + b * 1.5, read, b, "m", "mute", "middle"))
+        s.add(s.text(x, y, c, size, "b", "ink", "middle"), s.text(x, y + 44, mean, a, "d", "ink", "middle"),
+              s.text(x, y + 44 + b * 1.45, read, b, "m", "mute", "middle"))
     x = xs[2]
     mid = y - size * .36
     for cls, c, mean in (("bud", "芽", "bud"), ("eye", "目", "eye")):
         s.add(f'<g transform="translate({x} {n(mid)})"><g class="{cls}">' + s.text(0, size * .36, c, size, "b", "go", "middle") + "</g></g>")
-        s.add(f'<g transform="translate({x} {y + 55})"><g class="{cls}">' + s.text(0, 7, mean, a, "d", "go", "middle") + "</g></g>")
-    s.add(s.text(x, y + 62 + b * 1.5, "me", b, "m", "mute", "middle"))
+        s.add(f'<g transform="translate({x} {y + 37})"><g class="{cls}">' + s.text(0, 7, mean, a, "d", "go", "middle") + "</g></g>")
+    s.add(s.text(x, y + 44 + b * 1.45, "me", b, "m", "mute", "middle"))
     # a young shoot leaning in from the corner
-    for tx, ty, rot, lf, ln in ([(424, 6, 150, 9, 90), (424, 2, 118, 7, 78)] if compact else [(846, 4, 150, 11, 120), (846, 0, 116, 9, 104), (-6, 334, -32, 11, 118), (-6, 336, -66, 9, 100)]):
+    for tx, ty, rot, lf, ln in ([(424, 6, 150, 7, 62), (424, 2, 118, 7, 54)] if compact else [(846, 4, 150, 11, 120), (846, 0, 116, 9, 104), (-6, 220, -32, 11, 112), (-6, 222, -66, 9, 92)]):
         s.add(f'<g transform="translate({tx} {ty}) rotate({rot})"><g class="sway">{s.leaf(lf, ln, "stem")}</g></g>')
     return s
 

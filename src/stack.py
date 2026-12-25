@@ -4,8 +4,8 @@ from kit import Svg, n
 
 LAYERS = [  # top to bottom
     ("Defence", [("security", "Security"), ("agent", "Agentic AI")]),
-    ("Platform", [("kubernetes", "Kubernetes"), ("mysql", "MySQL"), ("cicd", "CI/CD")]),
-    ("Compute", [("servers", "Servers"), ("virtual", "Virtualisation"), ("cloud", "Cloud")]),
+    ("Platform", [("cloud", "Cloud"), ("database", "Databases"), ("cicd", "CI/CD")]),
+    ("Compute", [("servers", "Servers"), ("virtual", "Virtualisation"), ("kubernetes", "Kubernetes")]),
     ("Network", [("firewall", "Firewalls"), ("switching", "Switching"), ("routing", "Routing")]),
 ]
 T = 9.0
@@ -14,9 +14,9 @@ T = 9.0
 def stack(compact):
     W, H = (420, 852) if compact else (840, 600)
     s = Svg(W, H, "What I do: network, compute, platform and defence",
-            "Four stacked floors. Network: firewalls, switching, routing. Compute: servers, virtualisation, cloud. "
-            "Platform: Kubernetes, MySQL, CI/CD. Defence: security, agentic AI. A scan plane moves through all of them.")
-    cx, cy0, hw, hh, gap, th = (210, 116, 186, 54, 118, 12) if compact else (232, 122, 206, 62, 126, 14)
+            "Four stacked floors. Network: firewalls, switching, routing. Compute: servers, virtualisation, Kubernetes. "
+            "Platform: cloud, databases, CI/CD. Defence: security, agentic AI. A scan plane moves through all of them.")
+    cx, cy0, hw, hh, gap, th = (210, 116, 186, 54, 118, 12) if compact else (214, 122, 194, 60, 126, 14)
 
     def rhomb(cy, w=hw, h=hh, x=cx):
         return f"M{x - w} {n(cy)}L{x} {n(cy - h)}L{x + w} {n(cy)}L{x} {n(cy + h)}Z"
@@ -71,12 +71,12 @@ def stack(compact):
     for li, (name, items) in enumerate(LAYERS):
         cy = cy0 + gap * li
         c = "go" if li == 0 else "ink"
-        x, y = (24, bottom + hh + 58 + li * 70) if compact else (486, cy + 1)
+        x, y = (24, bottom + hh + 58 + li * 70) if compact else (456, cy + 1)
         if not compact:
             s.add(f'<path class="s-line" stroke-width="1.500" d="M{cx + hw + 8} {cy - 7}H{x - 12}"/>')
         s.add(s.text(x, y, name, 21 if compact else 25, "d", c))
         for ic, label in items:
-            size = 16 if compact else 17
+            size = 16
             s.add(icon(ic, x + 10, y + 24, 19, "go", 2), s.text(x + 25, y + 30, label, size, "t", "ink"))
-            x += 25 + s.width(label, size) + (13 if compact else 17)
+            x += 25 + s.width(label, size) + (13 if compact else 18)
     return s

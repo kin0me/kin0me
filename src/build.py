@@ -4,9 +4,10 @@ from hero import hero
 from hobbies import button, hobbies
 from incident import incident
 from kit import ROOT
+from rack import rack
 from stack import stack
 
-SCENES = {"hero": hero, "incident": incident, "stack": stack, "name": name, "year": year,
+SCENES = {"hero": hero, "incident": incident, "stack": stack, "rack": rack, "name": name, "year": year,
           "languages": languages, "hobbies": hobbies, "quotes": quotes}
 BUTTONS = {"linkedin": ("LinkedIn", "in", "go"), "aisoc": ("AI SOC", "agent", "go")}
 
