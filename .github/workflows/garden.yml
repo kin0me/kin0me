@@ -3,8 +3,6 @@ name: garden
 on:
   schedule:
     - cron: "17 4 * * *"      # contributions and quotes, every morning
-  issues:
-    types: [opened]           # a visitor knocks on the honeypot
   push:
     branches: [main]
     paths: ["src/**"]
@@ -12,26 +10,16 @@ on:
 
 permissions: {}
 
-concurrency: garden           # one gardener at a time, each run handles every open knock
+concurrency: garden           # one gardener at a time
 
 jobs:
   grow:
-    if: github.event_name != 'issues' || startsWith(github.event.issue.title, 'probe:')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
       contents: write
-      issues: write
-    env:
-      GH_TOKEN: ${{ github.token }}
-      GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Collect knocks
-        run: |
-          gh issue list --state open --limit 100 --json number,title,author,createdAt > "$RUNNER_TEMP/issues.json"
-          python3 src/knock.py "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/replies"
 
       - name: Read the contribution calendar
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -51,12 +39,3 @@ jobs:
           git commit -m "Grow the garden"
           git pull --rebase
           git push
-
-      - name: Answer the visitors
-        run: |
-          shopt -s nullglob
-          for reply in "$RUNNER_TEMP"/replies/*.md; do
-            number="$(basename "$reply" .md)"
-            gh issue comment "$number" --body-file "$reply"
-            gh issue close "$number"
-          done

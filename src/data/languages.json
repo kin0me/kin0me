@@ -1,6 +1,6 @@
 [
-  {"name": "French", "hello": "Salut !", "level": "native", "stage": 4},
+  {"name": "French", "hello": "Salut !", "level": "native", "stage": 5},
+  {"name": "Swiss German", "hello": "Sali zämme!", "level": "Baslerdütsch", "stage": 4},
   {"name": "English", "hello": "Hello!", "level": "preparing for C1", "stage": 3},
-  {"name": "Standard German", "hello": "Guten Tag!", "level": "a little", "stage": 2},
-  {"name": "Swiss German", "hello": "Hoi zäme!", "level": "learning", "stage": 1}
+  {"name": "Standard German", "hello": "Guten Tag!", "level": "a little", "stage": 1}
 ]

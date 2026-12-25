@@ -104,29 +104,30 @@ def languages(compact):
     W, H = (420, 560) if compact else (840, 300)
     s = Svg(W, H, "Languages: " + ", ".join(f"{x['name']} ({x['level']})" for x in langs),
             "Four plants, one per language. The better I speak it, the further it has grown.")
-    s.css.append(SWAY + "@keyframes push{0%{transform:scale(.55)}70%,90%{transform:scale(1)}to{transform:scale(.55)}}.push{animation:push 7s ease-in-out infinite}")
+    s.css.append(SWAY )
     cols = 2 if compact else 4
     cw = W / cols
     for i, lang in enumerate(langs):
         x = cw * (i % cols + .5)
         g = (204 if compact else 206) + (i // cols) * 256
         st = lang["stage"]
-        h = (34, 66, 98, 128)[st - 1]
+        h = (40, 62, 84, 106, 128)[st - 1]
         plant = [f'<path class="s-stem" stroke-width="4.500" stroke-linecap="round" d="M0 0Q-5 {-h / 2:.0f} 0 {-h}"/>']
-        for k in range(st - 1):
-            yy = -h * (k + 1) / (st + .1)
+        pairs = (0, 1, 2, 3, 3)[st - 1]
+        for k in range(pairs):
+            yy = -h * (k + 1) / (pairs + 1.1)
             lf, ln = (9, 62) if st > 2 else (7, 50)
             plant.append(s.thorns(-2, yy, 90, 9))
             for sd, rot in ((1, -34), (-1, -146)):
                 plant.append(f'<g transform="translate(-2 {n(yy)}) rotate({rot})"><g class="sway" style="animation-delay:-{k * 1.3 + i + (sd > 0) * 2:.1f}s">'
                              f'{s.leaf(lf, ln, "leaf" if sd > 0 else "stem", .1 * sd)}</g></g>')
-        if st == 4:
+        if st == 5:
             plant.append(f'<g transform="translate(0 {-h}) rotate(-90)"><g class="sway">{s.leaf(9, 56, "leaf", 0)}</g></g>')
         else:
             for rot in (-62, -118):
                 plant.append(f'<g transform="translate(0 {-h}) rotate({rot})">{s.leaf(3, 22 + st * 4, "stem", 0)}</g>')
             plant.append(f'<path class="leaf" transform="translate(0 {-h + 2})" d="M0 0C-11-8-9-20 0-28C9-20 11-8 0 0Z"/>')
-        s.add(f'<g transform="translate({n(x)} {g})"><g class="{"push" if st == 1 else ""}">{"".join(plant)}</g></g>',
+        s.add(f'<g transform="translate({n(x)} {g})">{"".join(plant)}</g>',
               f'<path class="s-line" stroke-width="3" stroke-linecap="round" d="M{n(x - 62)} {g}h124"/>',
               s.text(x, g + 32, lang["hello"], 22, "d", "ink", "middle"),
               s.text(x, g + 57, lang["name"], 17, "h", "go", "middle"),

@@ -9,8 +9,8 @@ SWEEP = 14.0
 
 def hero(compact):
     W, H = (420, 600) if compact else (840, 460)
-    s = Svg(W, H, "Kinomé. I defend systems. AI takes the night shift.",
-            "A sansho bud opens into an eye. Its beam sweeps a field at night and drops hostile packets while normal traffic passes.")
+    s = Svg(W, H, "Kinomé. I build and defend systems. AI takes the night shift.",
+            "Servers rise in a field at night. A sansho bud opens into an eye. Its beam sweeps a field at night and drops hostile packets while normal traffic passes.")
     ex, ey = (212, 168) if compact else (640, 196)
     ground = H - 62
     rnd = random.Random(7)
@@ -52,6 +52,16 @@ def hero(compact):
     reach, half = 900, math.tan(math.radians(6.5)) * 900
     s.add(f'<g clip-path="url(#air)" class="lit"><g transform="translate({ex} {ey})"><g class="sweep">'
           f'<path fill="url(#ray)" d="M-10 0L-{half:.0f} {reach}H{half:.0f}L10 0Z"/></g></g></g>')
+
+    # racks, built unit by unit
+    s.css.append("@keyframes build{from{opacity:0;transform:translateY(-26px)}}@keyframes led{50%{opacity:.2}}.led{animation:led 1.6s steps(1) infinite}")
+    racks = [(12, 2), (52, 3), (W - 50, 3)] if compact else [(34, 3), (76, 5), (500, 3), (542, 5), (584, 4)]
+    for i, (rx, units) in enumerate(racks):
+        for u in range(units):
+            top = ground + 2 - (u + 1) * 15
+            s.add(f'<g style="animation:build .45s cubic-bezier(.3,1.3,.5,1) {n(.2 + i * .16 + u * .22)}s both">'
+                  f'<rect class="line" x="{rx}" y="{top}" width="36" height="13" rx="2.500"/><path class="s-hill" stroke-width="2.500" d="M{rx + 17} {top + 6.5}h13"/>'
+                  f'<circle class="{"gold" if (i + u) % 4 == 0 else "leaf"} led" style="animation-delay:-{n((i * 7 + u * 5) % 16 / 10)}s" cx="{rx + 7}" cy="{top + 6.5}" r="2.200"/></g>')
 
     # field with the pool of light
     s.add(f'<path class="field" d="M0 {ground}Q{W / 2:.0f} {ground - 10} {W} {ground + 2}V{H}H0Z"/>'
@@ -143,14 +153,14 @@ def hero(compact):
     # name
     if compact:
         s.add(s.text(W / 2, 352, "Kinomé", 84, "d", "ink", "middle"),
-              s.text(W / 2, 400, "I defend systems.", 25, "h", "ink", "middle"),
+              s.text(W / 2, 400, "I build and defend systems.", 25, "h", "ink", "middle"),
               s.text(W / 2, 433, "AI takes the night shift.", 25, "h", "go", "middle"),
               s.text(W / 2, 470, "networks, servers, cloud, security", 16, "m", "mute", "middle"))
     else:
         s.add(s.text(42, 168, "Kinomé", 96, "d"),
-              s.text(46, 226, "I defend systems.", 31, "h"),
-              s.text(46, 266, "AI takes the night shift.", 31, "h", "go"),
-              s.text(46, 306, "networks, servers, cloud, security", 18, "m", "mute"))
+              s.text(46, 226, "I build and defend systems.", 28, "h"),
+              s.text(46, 262, "AI takes the night shift.", 28, "h", "go"),
+              s.text(46, 300, "networks, servers, cloud, security", 18, "m", "mute"))
         s.add('<g transform="translate(786 26)"><rect class="s-go" width="32" height="98" rx="4" stroke-width="2"/>'
               + "".join(s.text(16, 29 + i * 29, c, 23, "d", "go", "middle") for i, c in enumerate("木の芽")) + "</g>")
 

@@ -5,29 +5,6 @@ from datetime import date
 
 import build
 import contributions
-import knock
-
-
-def issue(number, title, login):
-    return {"number": number, "title": title, "author": {"login": login}, "createdAt": "2026-12-25T21:00:00Z"}
-
-
-class Knock(unittest.TestCase):
-    empty = {"total": 0, "last": []}
-
-    def test_records_known_ports(self):
-        log, replies = knock.harvest([issue(2, "probe: mysql", "octocat"), issue(1, "probe: ssh", "hubot")], self.empty)
-        self.assertEqual([v["user"] for v in log["last"]], ["octocat", "hubot"])
-        self.assertEqual((log["total"], set(replies)), (2, {1, 2}))
-
-    def test_ignores_everything_else(self):
-        bad = [issue(1, "probe: rdp", "a"), issue(2, "Bug report", "b"), issue(3, "probe: ssh; rm -rf /", "c"),
-               issue(4, "probe: ssh", "<script>"), issue(5, "probe: ssh", "app/bot"), {"number": 6, "title": "probe: ssh", "author": None}]
-        self.assertEqual(knock.harvest(bad, self.empty), (self.empty, {}))
-
-    def test_one_line_per_visitor_and_a_short_log(self):
-        log, _ = knock.harvest([issue(i, "probe: ssh", f"user{i % 9}") for i in range(1, 30)], self.empty)
-        self.assertEqual((log["total"], len(log["last"]), len({v["user"] for v in log["last"]})), (29, 6, 6))
 
 
 class Calendar(unittest.TestCase):

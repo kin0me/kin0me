@@ -1,4 +1,4 @@
-"""What I run, as four floors. A scan plane keeps going through all of them."""
+"""What I do, as four floors: built from the ground up, then scanned from the top down."""
 from icons import icon
 from kit import Svg, n
 
@@ -12,11 +12,11 @@ T = 9.0
 
 
 def stack(compact):
-    W, H = (420, 830) if compact else (840, 600)
-    s = Svg(W, H, "What I run: network, compute, platform and defence",
+    W, H = (420, 852) if compact else (840, 600)
+    s = Svg(W, H, "What I do: network, compute, platform and defence",
             "Four stacked floors. Network: firewalls, switching, routing. Compute: servers, virtualisation, cloud. "
             "Platform: Kubernetes, MySQL, CI/CD. Defence: security, agentic AI. A scan plane moves through all of them.")
-    cx, cy0, hw, hh, gap, th = (210, 116, 186, 54, 118, 12) if compact else (262, 122, 226, 64, 126, 14)
+    cx, cy0, hw, hh, gap, th = (210, 116, 186, 54, 118, 12) if compact else (232, 122, 206, 62, 126, 14)
 
     def rhomb(cy, w=hw, h=hh, x=cx):
         return f"M{x - w} {n(cy)}L{x} {n(cy - h)}L{x + w} {n(cy)}L{x} {n(cy + h)}Z"
@@ -26,11 +26,12 @@ def stack(compact):
     bottom = cy0 + gap * 3
     dy = bottom - cy0
     s.frames("scan", [(0, "transform:translateY(-26px);opacity:0"), (.5, "opacity:1"), (6.6, f"opacity:1;transform:translateY({dy}px)"),
-                      (7.2, f"opacity:0;transform:translateY({dy + 10}px)"), (T, f"opacity:0;transform:translateY({dy + 10}px)")], T)
+                      (7.2, f"opacity:0;transform:translateY({dy + 10}px)"), (T, f"opacity:0;transform:translateY({dy + 10}px)")], T, delay=3)
     for li in range(3, -1, -1):
         name, items = LAYERS[li]
         cy = cy0 + gap * li
         hot = li == 0
+        s.add(f'<g style="animation:drop .7s cubic-bezier(.3,1.2,.5,1) {n(.2 + (3 - li) * .6)}s both">')
         # links to the floor below
         if li < 3:
             for dx in (-hw + 12, hw - 12):
@@ -51,7 +52,7 @@ def stack(compact):
             cy = ys[i]
             x, w, h, up = xs[i], (30 if compact else 36), (10 if compact else 12), (34 if compact else 40)
             col = ("stem", "leaf") if hot else ("line", "up")
-            s.frames(f"b{li}{i}", [(0, "opacity:0"), (max(.01, hit - .1), "opacity:0"), (hit + .1, "opacity:1"), (hit + 1.3, "opacity:0"), (T, "opacity:0")], T)
+            s.frames(f"b{li}{i}", [(0, "opacity:0"), (max(.01, hit - .1), "opacity:0"), (hit + .1, "opacity:1"), (hit + 1.3, "opacity:0"), (T, "opacity:0")], T, delay=3)
             face = f"M{n(x - w)} {cy - up}L{n(x)} {cy - up + h}V{cy + h}L{n(x - w)} {cy}Z"
             face2 = f"M{n(x + w)} {cy - up}L{n(x)} {cy - up + h}V{cy + h}L{n(x + w)} {cy}Z"
             top = rhomb(cy - up, w, h, round(x))
@@ -62,17 +63,20 @@ def stack(compact):
             r = 17 if compact else 20
             s.add(f'<circle class="{"leaf" if hot else "ink"}" cx="{n(x)}" cy="{cy - up - r + 5}" r="{r}"/>',
                   icon(ic, x, cy - up - r + 5, r * 1.16, "bg", 2))
-    s.css.append(".ray{fill:var(--ray)}")
+        s.add("</g>")
+    s.css.append("@keyframes drop{from{opacity:0;transform:translateY(-70px)}}.ray{fill:var(--ray)}")
     s.add(f'<g class="motion"><g class="scan"><path d="{rhomb(cy0, hw + 10, hh + 3)}" style="fill:var(--ray);opacity:.16"/>'
           f'<path class="s-gold" stroke-width="2.500" d="{rhomb(cy0, hw + 10, hh + 3)}"/></g></g>')
-    # labels
+    # labels: every icon is named
     for li, (name, items) in enumerate(LAYERS):
         cy = cy0 + gap * li
         c = "go" if li == 0 else "ink"
-        if compact:
-            y = bottom + hh + 58 + li * 66
-            s.add(s.text(24, y, name, 21, "d", c), s.text(24, y + 25, ", ".join(t for _, t in items), 17, "t", "mute"))
-        else:
-            s.add(f'<path class="s-line" stroke-width="1.500" d="M{cx + hw + 8} {cy}H536"/>',
-                  s.text(550, cy + 1, name, 25, "d", c), s.text(550, cy + 28, ", ".join(t for _, t in items), 17, "t", "mute"))
+        x, y = (24, bottom + hh + 58 + li * 70) if compact else (486, cy + 1)
+        if not compact:
+            s.add(f'<path class="s-line" stroke-width="1.500" d="M{cx + hw + 8} {cy - 7}H{x - 12}"/>')
+        s.add(s.text(x, y, name, 21 if compact else 25, "d", c))
+        for ic, label in items:
+            size = 16 if compact else 17
+            s.add(icon(ic, x + 10, y + 24, 19, "go", 2), s.text(x + 25, y + 30, label, size, "t", "ink"))
+            x += 25 + s.width(label, size) + (13 if compact else 17)
     return s

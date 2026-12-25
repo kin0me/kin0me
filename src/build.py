@@ -1,16 +1,14 @@
 """Draws every image of the profile. Standard library only: python3 src/build.py"""
 from garden import languages, name, quotes, year
 from hero import hero
-from honeypot import button, honeypot
+from hobbies import button, hobbies
 from incident import incident
 from kit import ROOT
 from stack import stack
 
 SCENES = {"hero": hero, "incident": incident, "stack": stack, "name": name, "year": year,
-          "languages": languages, "quotes": quotes, "honeypot": honeypot}
-BUTTONS = {"linkedin": ("LinkedIn", "in", "go"), "aisoc": ("AI SOC", "agent", "go"),
-           "ssh": ("22 ssh", "servers", "shu"), "mysql": ("3306 mysql", "mysql", "shu"),
-           "k8s": ("6443 kubernetes", "kubernetes", "shu"), "prompt": ("prompt injection", "bubble", "shu")}
+          "languages": languages, "hobbies": hobbies, "quotes": quotes}
+BUTTONS = {"linkedin": ("LinkedIn", "in", "go"), "aisoc": ("AI SOC", "agent", "go")}
 
 
 def main():
